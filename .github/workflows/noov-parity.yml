@@ -91,6 +91,11 @@ jobs:
           xcrun simctl ui "$udid" appearance dark
           xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 || true
           HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.mode manual >/dev/null
+          # The request must still be waiting when its shot is taken, and a failed
+          # reply ends at once instead of after minutes of Hermes' own retries.
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.timeout 7200 >/dev/null
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set agent.api_max_retries 1 >/dev/null
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set agent.auto_recovery_cycles 0 >/dev/null
           nohup "$DEMO_WORK/src/.venv/bin/python" scripts/parity/live.py "$DEMO_SCRIPT" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" > "$DEMO_WORK/live.log" 2>&1 &
           for _ in $(seq 60); do grep -q "Plant names" "$DEMO_WORK/live.log" && break; sleep 2; done
           cat "$DEMO_WORK/live.log"
@@ -114,3 +119,6 @@ jobs:
             *.log
             demo-hermes/*.log
           retention-days: 7
+      - name: No screen may be missing
+        if: always()
+        run: python3 scripts/parity/check.py photos shots "${{ inputs.only }}"

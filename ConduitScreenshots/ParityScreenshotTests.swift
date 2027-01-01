@@ -18,6 +18,7 @@ final class ParityScreenshotTests: AppStoreScreenshotTests {
         let ios: [[Step]]?
         let text: String?
         let lang: String?
+        let args: [String]?
     }
 
     private enum Step: Decodable {
@@ -29,6 +30,12 @@ final class ParityScreenshotTests: AppStoreScreenshotTests {
         var string: String { if case .text(let value) = self { return value } else { return "" } }
         var double: Double { if case .number(let value) = self { return value } else { return 1 } }
     }
+
+    /// What one shot picks is saved and would still be picked in the next one. A
+    /// launch argument wins over the saved value, and over a tap too: a shot that
+    /// picks a filter or opens Projects lists its own in "args".
+    private static let fresh = ["-conduit.v2.sessionFilter", "all", "-conduit.sessionPresentation", "sessions"]
+    private static let loading = ["Loading", "Opening conversation", "Synchronizing", "Checking agent activity", "Memuat", "Membuka percakapan"]
 
     func testParity() throws {
         let environment = ProcessInfo.processInfo.environment
@@ -44,15 +51,18 @@ final class ParityScreenshotTests: AppStoreScreenshotTests {
             app.terminate()
             app.launchArguments = (shot.text == "large" ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXXL"] : [])
                 + (shot.lang.map { ["-AppleLanguages", "(\($0))", "-AppleLocale", "id_ID"] } ?? [])
+                + (shot.args ?? Self.fresh) + ["-conduit.v2.allProfilesChats.v1", "none"]
             app.launch()
             // An unsigned build can't use the keychain, so each launch starts signed out.
             signInIfNeeded()
             if shot.lang == nil { openSessions() }
-            settle(2)
+            dismissFinishSetupCard()
+            _ = loaded()
             var missed = ""
             for step in shot.ios ?? shot.steps ?? [] where missed.isEmpty {
                 if !run(step) { missed = step.map(\.string).joined(separator: " ") }
             }
+            if !loaded(), missed.isEmpty { missed = "still loading" }
             settle(1.5)
             let base = URL(fileURLWithPath: out).appendingPathComponent(shot.name + (missed.isEmpty ? "" : "-MISSED"))
             try XCUIScreen.main.screenshot().pngRepresentation.write(to: base.appendingPathExtension("png"))
@@ -70,7 +80,8 @@ final class ParityScreenshotTests: AppStoreScreenshotTests {
         case "taptext": return act(target, contains: true) { $0.tap() }
         case "hold": return act(target) { $0.press(forDuration: 1.2) }
         case "holdtext": return act(target, contains: true) { $0.press(forDuration: 1.2) }
-        case "wait", "see": return act(target, contains: true) { _ in }
+        case "see": return act(target, contains: true) { _ in }
+        case "wait": return find(target, starts: false, contains: true, timeout: 60) != nil
         case "scrollto":
             for _ in 0..<5 {
                 if find(target, starts: true, contains: false, timeout: 3) != nil { return true }
@@ -90,6 +101,18 @@ final class ParityScreenshotTests: AppStoreScreenshotTests {
             guard app.keyboards.firstMatch.waitForExistence(timeout: 15) else { return false }
             app.typeText(target)
         default: return false
+        }
+        return true
+    }
+
+    /// Waits for what is on screen to finish loading; false when it hasn't after a minute.
+    private func loaded() -> Bool {
+        let words = Self.loading.map { NSPredicate(format: "label BEGINSWITH %@ OR value BEGINSWITH %@", $0, $0) }
+        let query = app.descendants(matching: .any).matching(NSCompoundPredicate(orPredicateWithSubpredicates: words))
+        let deadline = Date().addingTimeInterval(60)
+        while query.allElementsBoundByIndex.contains(where: { $0.exists && $0.isHittable }) {
+            if Date() > deadline { return false }
+            Thread.sleep(forTimeInterval: 1)
         }
         return true
     }
