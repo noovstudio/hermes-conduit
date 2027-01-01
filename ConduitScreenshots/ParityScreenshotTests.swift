@@ -45,6 +45,8 @@ final class ParityScreenshotTests: AppStoreScreenshotTests {
             app.launchArguments = (shot.text == "large" ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXXL"] : [])
                 + (shot.lang.map { ["-AppleLanguages", "(\($0))", "-AppleLocale", "id_ID"] } ?? [])
             app.launch()
+            // An unsigned build can't use the keychain, so each launch starts signed out.
+            signInIfNeeded()
             if shot.lang == nil { openSessions() }
             settle(2)
             var missed = ""

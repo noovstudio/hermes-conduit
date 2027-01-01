@@ -32,7 +32,7 @@ jobs:
   iphone:
     needs: secrets
     runs-on: xcode-27
-    timeout-minutes: 100
+    timeout-minutes: 130
     env:
       DEVICE: iPhone 17e
       DEMO_HOST: hermes.tail-demo.ts.net
@@ -76,7 +76,7 @@ jobs:
           python3 scripts/parity/make_script.py "$DEMO_SCRIPT"
           bash scripts/app-store/start-demo-hermes.sh
       - name: Take the screenshots
-        timeout-minutes: 45
+        timeout-minutes: 75
         run: |
           set -euo pipefail
           mkdir -p dd/Build shots && tar xf products.tar -C dd/Build
