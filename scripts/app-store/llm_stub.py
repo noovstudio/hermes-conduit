@@ -126,6 +126,9 @@ class Handler(BaseHTTPRequestHandler):
             with open(dump, "w", encoding="utf-8") as f:
                 json.dump(body["tools"], f, indent=1)
         step = pick_step(self.script, body.get("messages", []))
+        if step.get("error"):  # a turn that fails
+            self.send_json(step["error"], {"error": {"message": "The model refused this request.", "type": "invalid_request_error"}})
+            return
         calls = tool_calls_of(step)
         finish = "tool_calls" if calls else "stop"
         usage = {"prompt_tokens": 1800, "completion_tokens": 240, "total_tokens": 2040}

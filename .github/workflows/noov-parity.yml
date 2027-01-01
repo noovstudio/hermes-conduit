@@ -1,0 +1,116 @@
+name: NOOV parity screenshots
+
+# Photographs the iPhone app state by state on a simulator, against a demo
+# dashboard with sample data that lives only on the runner. The Android app
+# (noovstudio/conduit-android) takes the same shots on an emulator.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Shot name prefixes, comma-separated (empty: all)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Look for secrets in this repository's own files
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz -C "$RUNNER_TEMP" gitleaks
+          for path in scripts/parity scripts/app-store ConduitScreenshots .github/workflows/noov-parity.yml; do
+            "$RUNNER_TEMP/gitleaks" dir --redact --no-banner "$path"
+          done
+
+  iphone:
+    needs: secrets
+    runs-on: xcode-27
+    timeout-minutes: 100
+    env:
+      DEVICE: iPhone 17e
+      DEMO_HOST: hermes.tail-demo.ts.net
+      DEMO_PORT: "9119"
+      DEMO_USER: demo
+      # Not a secret: the demo dashboard lives only on this runner.
+      DEMO_PASSWORD: conduit-demo-2026
+      DEMO_WORK: ${{ github.workspace }}/demo-hermes
+      DEMO_SCRIPT: ${{ github.workspace }}/parity.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Select Xcode
+        run: sudo --preserve-env=GITHUB_ENV bash scripts/ci-select-xcode.sh
+      - name: Keep the built app
+        id: products
+        uses: actions/cache@v4
+        with:
+          path: products.tar
+          key: parity-${{ hashFiles('Conduit/**', 'ConduitScreenshots/**', 'project.yml', 'project-tests.yml') }}
+      - name: Build
+        if: steps.products.outputs.cache-hit != 'true'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          brew install xcodegen >/dev/null
+          sed -i '' -E 's/^final class/class/; s/^( *)private (func|var)/\1\2/' ConduitScreenshots/AppStoreScreenshotTests.swift
+          xcodegen generate --spec project-tests.yml
+          xcodebuild build-for-testing -project Conduit.xcodeproj -scheme Conduit \
+            -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+            -only-testing:ConduitScreenshots -derivedDataPath dd \
+            -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -20; tail -5 build.log; exit 1; }
+          tar cf products.tar -C dd/Build Products
+      - name: Start the demo dashboard
+        timeout-minutes: 20
+        run: |
+          python3 scripts/parity/make_script.py "$DEMO_SCRIPT"
+          bash scripts/app-store/start-demo-hermes.sh
+      - name: Take the screenshots
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          mkdir -p dd/Build shots && tar xf products.tar -C dd/Build
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, os, sys
+          d = json.load(sys.stdin)["devices"]
+          pin = os.environ.get("SIMULATOR_OS", "").replace(".", "-")
+          print(next((x["udid"] for r in sorted(d, reverse=True) if "iOS-" + pin in r for x in d[r] if x["name"] == sys.argv[1]), ""))' "$DEVICE")
+          test -n "$udid"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl ui "$udid" appearance dark
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.mode manual >/dev/null
+          nohup "$DEMO_WORK/src/.venv/bin/python" scripts/parity/live.py "$DEMO_SCRIPT" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" > "$DEMO_WORK/live.log" 2>&1 &
+          for _ in $(seq 60); do grep -q "Plant names" "$DEMO_WORK/live.log" && break; sleep 2; done
+          cat "$DEMO_WORK/live.log"
+          TEST_RUNNER_CONDUIT_DEMO_URL="http://$DEMO_HOST:$DEMO_PORT" \
+          TEST_RUNNER_CONDUIT_DEMO_USER="$DEMO_USER" \
+          TEST_RUNNER_CONDUIT_DEMO_PASSWORD="$DEMO_PASSWORD" \
+          TEST_RUNNER_PARITY_SHOTS="$PWD/scripts/parity/shots.json" \
+          TEST_RUNNER_PARITY_OUT="$PWD/shots" \
+          TEST_RUNNER_PARITY_ONLY="${{ inputs.only }}" \
+          xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$udid" -only-testing:ConduitScreenshots/ParityScreenshotTests/testParity \
+            -resultBundlePath results.xcresult > test.log 2>&1 || echo "::warning::the test reported failures"
+          grep -E "^PARITY|error:|\*\* TEST" test.log || true
+          ls shots | grep -c png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: |
+            shots
+            *.log
+            demo-hermes/*.log
+          retention-days: 7
