@@ -44,6 +44,9 @@ def pick_step(script, messages):
         return {"content": "Okay."}
     prompt = text_of(messages[last_user].get("content")).lower()
     system = " ".join(text_of(m.get("content")) for m in messages if m.get("role") == "system").lower()
+    # Hermes' own title request (agent/title_generator.py). The bare word "title" is also in
+    # an ordinary turn's prompt when the git branch or last commit there has it.
+    titling = "you name chat sessions" in system
     tool_results = sum(1 for m in messages[last_user + 1:] if m.get("role") == "tool")
     # A bot's chat keeps the fixed "Bot Chat" title.
     entries = (script.get("chats", []) + [dict(bot, title="Bot Chat") for bot in script.get("bots", [])]
@@ -57,10 +60,10 @@ def pick_step(script, messages):
             if turn["match"].lower() in prompt:
                 steps = turn["steps"]
                 # Title requests quote the first exchange; answer with the title.
-                if "title" in system and entry.get("title") and len(messages) <= 3:
+                if titling and entry.get("title") and len(messages) <= 3:
                     return {"content": entry["title"]}
                 return steps[min(tool_results, len(steps) - 1)]
-    if "title" in system:
+    if titling:
         return {"content": "New chat"}
     return {"content": script.get("fallback", "Done.")}
 
