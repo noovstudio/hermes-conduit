@@ -980,10 +980,10 @@ ChatCards/PlanStrip.body/button:Tasks		missing		The plan can't be pinned
 ChatCards/PlanSheet.body/button:Unpin		missing		The plan can't be pinned
 ChatCards/PlanSheet.body/button:Done		missing		The plan can't be pinned
 ChatPcControlDock/ChatPcControlDock.strip/button:Stop		missing		
-ChatQuote/ReplyReferenceQuoteCard.body/button:Couldn't find the quoted reply in the loaded chat.		missing		A quote can't carry its own comment
+ChatQuote/ReplyReferenceQuoteCard.body/button:Couldn't find the quoted reply in the loaded chat.		missing		Tapping a sent quote doesn't go to the reply it came from
 ChatQuote/ComposerQuoteCommentSheet.body/field:Add a comment (optional)		missing		A quote can't carry its own comment
 ChatQuote/ComposerQuoteCommentSheet.body/button:Send		missing		A quote can't carry its own comment
-ChatQuote/ComposerQuoteCommentSheet.body/button:Remove quote \(String(number))		same	Composer.kt:1430	
+ChatQuote/ComposerQuoteCommentSheet.body/button:Remove quote \(String(number))		same	Composer.kt:1434	
 ChatQuote/ComposerQuoteCommentSheet.body/button:Cancel		missing		A quote can't carry its own comment
 ChatQuote/ComposerQuoteCommentSheet.body/button:Done		missing		A quote can't carry its own comment
 ChatRestorePill/ChatRestorePill.body/button:Retry		same	ConduitSurfaces.kt:1122	
@@ -1025,13 +1025,13 @@ ComposerBar/ComposerBar.resumeVoiceCallButton/button:Resume call		missing		Not i
 ComposerBar/ComposerBar.voiceButton/button:Start voice conversation		same	Composer.kt:1468	
 ComposerBar/ComposerBar.dictateButton/button:mic		same	Composer.kt:1121	
 ComposerBar/ComposerBar.micButton/ComposerVoiceMessageButton:recorder		missing		Not in Android's message box
-ComposerBar/ComposerBar.quoteChip/button:Quote \(String(index + 1)): \(quote.excerpt)		missing		Quotes become text, without a numbered mark
-ComposerBar/ComposerBar.quoteChip/button:Remove quote \(String(index + 1))		missing		Quotes become text, without a numbered mark
-ComposerBar/ComposerBar.replyReferenceChip/button:Replying to \(reference.authorName)		same	Composer.kt:1411	
-ComposerBar/ComposerBar.replyReferenceChip/button:Remove quoted reply		same	Composer.kt:1430	
+ComposerBar/ComposerBar.quoteChip/button:Quote \(String(index + 1)): \(quote.excerpt)		differs	Composer.kt:1402	The numbered chip is there, but a tap doesn't open a comment
+ComposerBar/ComposerBar.quoteChip/button:Remove quote \(String(index + 1))		same	Composer.kt:1434	
+ComposerBar/ComposerBar.replyReferenceChip/button:Replying to \(reference.authorName)		differs	Composer.kt:1458	The chip is there, but a tap doesn't open a comment
+ComposerBar/ComposerBar.replyReferenceChip/button:Remove quoted reply		same	Composer.kt:1506	
 ComposerFullEditor/ComposerFullEditor.body/button:Collapse editor		same	Composer.kt:1517	
-ComposerQuoteMarks//button:Quote \(String(number))		missing		Quotes become text, without a numbered mark
-ComposerQuoteMarks/QuoteMarkBadge.init/button:_		missing		Quotes become text, without a numbered mark
+ComposerQuoteMarks//button:Quote \(String(number))		missing		The reply a quote came from has no numbered mark
+ComposerQuoteMarks/QuoteMarkBadge.init/button:_		missing		The reply a quote came from has no numbered mark
 ComposerVoiceMessageButton/ComposerVoiceMessageButton.body/voiceover:tap		missing		The microphone only dictates
 ConduitSheetHeader/ConduitSheetHeader.body/button:Close \(title)		same	ConduitSurfaces.kt:1021	
 DelimitedTableView/DelimitedTableView.controls/field:Filter		missing		CSV files aren't shown as a table
