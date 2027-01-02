@@ -31,7 +31,7 @@
  {"name": "51-settings-2", "steps": [["tap", "Settings"], ["sleep", 1], ["swipe", "up"]]},
  {"name": "52-settings-3", "ios": [["tap", "Settings"], ["sleep", 1], ["swipe", "up"], ["swipe", "up"], ["swipe", "up"]], "android": [["tap", "Settings"], ["sleep", 1], ["swipe", "up"], ["swipe", "up"], ["swipe", "up"], ["swipe", "up"], ["swipe", "up"], ["swipe", "up"]]},
  {"name": "60-places", "steps": [["tap", "Places"], ["sleep", 3], ["wait", "Inbox"], ["sleep", 4]]},
- {"name": "61-pulse", "steps": [["tap", "Places"], ["wait", "Pulse"], ["tapstart", "Pulse"], ["sleep", 3]]},
+ {"name": "61-pulse", "steps": [["tap", "Settings"], ["sleep", 1], ["scrollto", "Pulse"], ["tap", "Pulse"], ["sleep", 3]]},
  {"name": "62-inbox", "steps": [["tap", "Places"], ["sleep", 2], ["tapstart", "Inbox"], ["sleep", 3]]},
  {"name": "63-artifacts", "steps": [["tap", "Places"], ["sleep", 2], ["tapstart", "Artifacts"], ["sleep", 3]]},
  {"name": "70-chats-large", "steps": [["sleep", 2]], "text": "large"},
