@@ -38,5 +38,5 @@
  "71-chat-large": {"is": "differs", "note": "Android: title and Message field cut off; iPhone whole.", "ios": "b2d9dc40efae", "android": "9cf4f560edc7"},
  "72-settings-large": {"is": "from code", "ios": "AuxiliaryViews.swift:1668", "android": "ConduitSurfaces.kt:733", "note": "At this size both allow two lines under a title. At accessibility sizes iPhone shows it all, Android cuts it."},
  "80-chats-id": {"is": "from code", "ios": "V2FinishSetupCard.swift:66", "android": "SessionsScreen.kt:2908", "note": "The same differences as 01, in Indonesian."},
- "81-filter-id": {"is": "from code", "ios": "V2ChatsView.swift:1290", "android": "SessionsScreen.kt:2843", "note": "Needs you: iPhone lists waits from every bot. Android shows this bot's unread chats, waiting or not."}
+ "81-filter-id": {"is": "from code", "ios": "V2ChatsView.swift:1290", "android": "SessionsScreen.kt:2843", "note": "Needs you lists waits from every bot on both, since Android 0.3.222. Its short times stay English on Android."}
 }
