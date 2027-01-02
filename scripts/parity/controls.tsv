@@ -3179,8 +3179,8 @@ V2ChatsView/V2ChatsView.sessionsList/pull:appState.refreshAllProfilesCatalog	one
 V2ChatsView/V2ChatsView.sessionsList/pull:appState.refreshAllProfilesCatalog	all search	same	CombinedChats.kt:437	
 V2ChatsView/V2ChatsView.sessionsList/pull:appState.refreshAllProfilesCatalog	one empty	same	SessionsScreen.kt:2358	
 V2ChatsView/V2ChatsView.sessionsList/pull:appState.refreshAllProfilesCatalog	all empty	same	CombinedChats.kt:437	
-V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one	same	SessionsScreen.kt:2603	
-V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	all	same	CombinedChats.kt:458	
+V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one	same	SessionsScreen.kt:2603	Since 0.3.228 (8d2cbbd9) a chat opened from its notification opens its section, as revealActiveSection does
+V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	all	same	CombinedChats.kt:458	Since 0.3.228 (8d2cbbd9) a chat opened from its notification opens its section, as revealActiveSection does
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one search	differs	SessionsScreen.kt:2603	A folded section hides what the search found; iPhone opens every section
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	all search	same	CombinedChats.kt:458	
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one empty	not shown		
