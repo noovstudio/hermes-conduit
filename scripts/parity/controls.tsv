@@ -283,7 +283,7 @@ AuxiliaryViews/StepSummarySettings.body/stepper:Skip runs over \(String(ChatStep
 AuxiliaryViews/ReplySpeedSettings.body/switch:Show reply speed		same	ProfileSettingsScreen.kt:279	
 AuxiliaryViews/ReplySpeedSettings.body/switch:Show provider		missing		
 AuxiliaryViews/CronReportSettings.body/switch:Open reports in full		same	ChatDeviceSettingsCards.kt:150	
-AuxiliaryViews/NotifierPluginUpdateNotice.body/button:Open Conduit plugin		missing		
+AuxiliaryViews/NotifierPluginUpdateNotice.body/button:Open Conduit plugin		missing		No link to the plugin's page here; it is under Settings > Conduit plugin
 AuxiliaryViews/DeviceHapticsSettings.body/switch:Haptic feedback		same	ChatDeviceSettingsCards.kt:161	
 AuxiliaryViews/DeviceHapticsSettings.body/switch:Tool step haptics		missing		
 AuxiliaryViews/ChatReturnBehaviorSettings.body/choice:Open to		system		Old drawer layout, never shown
@@ -367,11 +367,11 @@ AuxiliaryViews/NotificationsSettingsDetail.body/notificationToggle:Room invites	
 AuxiliaryViews/NotificationsSettingsDetail.body/notificationToggle:Feed reports		same	PairingScreen.kt:1699	
 AuxiliaryViews/NotificationsSettingsDetail.body/notificationToggle:Approval & input sound		system		Set per channel in Android's own settings (PairingScreen.kt:565)
 AuxiliaryViews/NotificationsSettingsDetail.body/notificationToggle:Completion sound		system		Set per channel in Android's own settings (PairingScreen.kt:565)
-AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Open Conduit plugin		missing		No plugin page
+AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Open Conduit plugin		missing		No link to the plugin's page here; it is under Settings > Conduit plugin
 AuxiliaryViews/NotificationsSettingsDetail.body/button:Rotate encryption keys		same	PairingScreen.kt:1071	
 AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Update the Conduit plugin		same	PairingScreen.kt:1255	
-AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Open Conduit plugin#2		missing		No plugin page
-AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Install or update the Conduit plugin		missing		No plugin page
+AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Open Conduit plugin#2		missing		No link to the plugin's page here; it is under Settings > Conduit plugin
+AuxiliaryViews/NotificationsSettingsDetail.body/pluginPageLink:Install or update the Conduit plugin		missing		No link to the plugin's page here; it is under Settings > Conduit plugin
 AuxiliaryViews/NotificationsSettingsDetail.body/button:Creating code…		same	PairingScreen.kt:501	
 AuxiliaryViews/NotificationsSettingsDetail.body/field:Push relay URL		same	PairingScreen.kt:1424	
 AuxiliaryViews/NotificationsSettingsDetail.body/button:Save relay		same	PairingScreen.kt:1445	
@@ -1288,30 +1288,30 @@ ConduitDesktopViews/ConduitDesktopSettingsDetail.body/share:ConduitDesktopText.s
 ConduitDesktopViews/ConduitDesktopSettingsDetail.body/link:hermesconduit.app/desktop		same	ConduitDesktopScreen.kt:73	
 ConduitDesktopViews/ConduitDesktopSettingsDetail.body/button:PairComputerText.title		same	ConduitDesktopScreen.kt:79	
 ConduitDesktopViews/ConduitDesktopCard.body/button:Dismiss		same	ConduitDesktopScreen.kt:114	
-ConduitPluginViews/ConduitPluginSettingsDetail.body/fold:What's new in \(notes.version)		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/ConduitPluginSettingsDetail.body/button:actionTitle		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/ConduitPluginSettingsDetail.body/choice:Ask to update for		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/ConduitPluginSettingsDetail.body/fold:Turn on the notifier		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardsPluginSection.body/button:Update All (\(allCount))		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardsPluginSection.body/button:Update All		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardsPluginSection.body/button:Cancel		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardPluginRow.body/button:Finish Update		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardPluginRow.body/button:Restart Hermes		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardPluginRow.body/button:Cancel		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardPluginRow.body/button:Update Anyway		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardPluginRow.body/button:Dismiss		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/OtherDashboardPluginRow.body/button:Cancel#2		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateConfirmation.body/button:Restart Hermes		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateConfirmation.body/button:Cancel		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateStatusView.body/button:Update Anyway		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateStatusView.body/button:Dismiss		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateStatusView.body/button:Cancel		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:line		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Show Steps		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Update Anyway		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Finish Update		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Cancel / Not now		missing		No page or banner for updating the Conduit plugin
-ConduitPluginViews/NotifierPluginChangesSheet.body/button:Done		missing		No page or banner for updating the Conduit plugin
+ConduitPluginViews/ConduitPluginSettingsDetail.body/fold:What's new in \(notes.version)		same	ConduitPluginScreen.kt:280	
+ConduitPluginViews/ConduitPluginSettingsDetail.body/button:actionTitle		same	ConduitPluginScreen.kt:337	
+ConduitPluginViews/ConduitPluginSettingsDetail.body/choice:Ask to update for		same	ConduitPluginScreen.kt:525	
+ConduitPluginViews/ConduitPluginSettingsDetail.body/fold:Turn on the notifier		same	ConduitPluginScreen.kt:213	
+ConduitPluginViews/OtherDashboardsPluginSection.body/button:Update All (\(allCount))		same	ConduitPluginScreen.kt:588	
+ConduitPluginViews/OtherDashboardsPluginSection.body/button:Update All		same	ConduitPluginScreen.kt:598	
+ConduitPluginViews/OtherDashboardsPluginSection.body/button:Cancel		same	ConduitPluginScreen.kt:600	
+ConduitPluginViews/OtherDashboardPluginRow.body/button:Finish Update		same	ConduitPluginScreen.kt:340	
+ConduitPluginViews/OtherDashboardPluginRow.body/button:Restart Hermes		same	ConduitPluginScreen.kt:353	
+ConduitPluginViews/OtherDashboardPluginRow.body/button:Cancel		same	ConduitPluginScreen.kt:355	
+ConduitPluginViews/OtherDashboardPluginRow.body/button:Update Anyway		same	ConduitPluginScreen.kt:451	
+ConduitPluginViews/OtherDashboardPluginRow.body/button:Dismiss		same	ConduitPluginScreen.kt:458	
+ConduitPluginViews/OtherDashboardPluginRow.body/button:Cancel#2		same	ConduitPluginScreen.kt:449	
+ConduitPluginViews/NotifierPluginUpdateConfirmation.body/button:Restart Hermes		same	ConduitPluginScreen.kt:353	
+ConduitPluginViews/NotifierPluginUpdateConfirmation.body/button:Cancel		same	ConduitPluginScreen.kt:355	
+ConduitPluginViews/NotifierPluginUpdateStatusView.body/button:Update Anyway		same	ConduitPluginScreen.kt:451	
+ConduitPluginViews/NotifierPluginUpdateStatusView.body/button:Dismiss		same	ConduitPluginScreen.kt:458	
+ConduitPluginViews/NotifierPluginUpdateStatusView.body/button:Cancel		same	ConduitPluginScreen.kt:449	
+ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:line		differs	ConduitPluginScreen.kt:633	Opens the plugin's page, which holds what's new, instead of a sheet
+ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Show Steps		differs	ConduitPluginScreen.kt:655	No button of its own: a tap on the notice opens the page with the steps
+ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Update Anyway		same	ConduitPluginScreen.kt:451	
+ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Finish Update		same	ConduitPluginScreen.kt:340	
+ConduitPluginViews/NotifierPluginUpdateBanner.banner/button:Cancel / Not now		same	ConduitPluginScreen.kt:649	
+ConduitPluginViews/NotifierPluginChangesSheet.body/button:Done		missing		No sheet: what's new is on the plugin's page
 ConnectionCard/ConnectionCard.body/button:Continue		same	ConnectionCard.kt:137	
 ConnectionCard/ConnectionCard.rowAction/button:\(AppLocalization.string("Connect", table: .connection)) \(…		same	ConnectionCard.kt:113	
 ConnectionCard/ConnectionCard.rowAction/button:\(AppLocalization.string("Try Again")) \(target.title) / Tr…		same	ConnectionCard.kt:113	
