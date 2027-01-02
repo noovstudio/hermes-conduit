@@ -1950,7 +1950,7 @@ LiveVoiceCallJobs/LiveVoiceJobWaitingCard.body/button:once		missing		Work Hermes
 LiveVoiceCallJobs/LiveVoiceJobWaitingCard.body/button:\(index + 1). \(choice.label)		missing		Work Hermes starts during a call isn't shown in it
 LiveVoiceCallJobs/LiveVoiceJobWaitingCard.body/button:Send		missing		Work Hermes starts during a call isn't shown in it
 LiveVoiceCallJobs/LiveVoiceJobWaitingCard.body/button:Leave blank		missing		Work Hermes starts during a call isn't shown in it
-LiveVoiceCallSheet/LiveVoiceCallSheet.header/button:Minimise call / Close		same	VoiceConversationSheet.kt:847	
+LiveVoiceCallSheet/LiveVoiceCallSheet.header/button:Minimise call / Close		differs	VoiceConversationSheet.kt:451	Leaving the call screen ends the call; iPhone shrinks it to a bar
 LiveVoiceCallSheet/LiveVoiceCallSheet.controls/LiveVoiceCallButton:Try again		same	VoiceConversationSheet.kt:831	
 LiveVoiceCallSheet/LiveVoiceCallSheet.controls/LiveVoiceCallButton:Unmute		same	VoiceConversationSheet.kt:889	
 LiveVoiceCallSheet/LiveVoiceCallSheet.controls/LiveVoiceCallButton:Sound on		same	VoiceConversationSheet.kt:870	
