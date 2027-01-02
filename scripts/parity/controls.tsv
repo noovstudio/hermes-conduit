@@ -2669,10 +2669,10 @@ SidebarView/CronJobDetailSheet.detail/button:Pause		same	ScheduledJobsScreen.kt:
 SidebarView/CronJobDetailSheet.detail/button:Working…		same	ScheduledJobsScreen.kt:956	
 SidebarView/CronJobDetailSheet.detail/button:Edit job		same	ScheduledJobsScreen.kt:975	
 SidebarView/CronJobDetailSheet.detail/button:Delete job		same	ScheduledJobsScreen.kt:983	
-SidebarView/CronJobDetailSheet.detail/button:Hermes		missing		A past run can't be opened from a job's history
+SidebarView/CronJobDetailSheet.detail/button:Hermes		same	ScheduledJobsScreen.kt:1044	Since 0.3.228 (8d2cbbd9) a past run opens its chat in the bot that ran it
 SidebarView/CronJobDetailSheet.detail/button:Delete		same	ScheduledJobsScreen.kt:516	
 SidebarView/CronJobDetailSheet.detail/button:Cancel		same	ScheduledJobsScreen.kt:516	
-SidebarView/CronRunOutputRow.body/button:/ ,		missing		A past run can't be opened from a job's history
+SidebarView/CronRunOutputRow.body/button:/ ,		same	ScheduledJobsScreen.kt:1090	Since 0.3.228 (8d2cbbd9) a script's run unfolds its output; Android reads all of it, iPhone the preview
 SidebarView/SessionListPlaceholderView.body/button:Try Again	one empty	differs	SessionsScreen.kt:2358	Pull down; no Try Again
 SidebarView/SessionListPlaceholderView.body/button:Try Again	all empty	differs	CombinedChats.kt:437	Pull down; no Try Again
 SidebarView/RenameSheet.body/field:placeholder		same	SessionActionsUi.kt:194	
