@@ -14,7 +14,7 @@
  "20-chat-steps": {"is": "differs", "note": "iPhone: a Ran code card between two replies. Android: folded to 2 steps above the reply; title cut off.", "ios": "977d9052caab", "android": "d9e51c3b0773"},
  "21-chat-long-title": {"is": "differs", "note": "iPhone: the title in a pill and two buttons. Android: title over bot and model, and five buttons, so less of the title fits.", "ios": "d545726b5a30", "android": "12e875dacba9"},
  "22-chat-failed": {"is": "from code", "ios": "TurnFailureCard.swift:173", "android": "TurnFailureCard.kt:59", "note": "Same card, Retry and Switch model. Only iPhone: Details, with the raw error to copy."},
- "23-chat-approval": {"is": "from code", "ios": "ChatView.swift:6126", "android": "ApprovalCard.kt:128", "note": "iPhone asks again before Always allow; Android applies it at once. Only iPhone: Tell Hermes what to do instead."},
+ "23-chat-approval": {"is": "from code", "ios": "ChatView.swift:6126", "android": "ApprovalCard.kt:137", "note": "Both ask again before Always allow. Only iPhone: Tell Hermes what to do instead."},
  "24-chat-running": {"is": "from code", "ios": "ComposerBar.swift:568", "android": "Composer.kt:1240", "note": "Same: Stop while the field is empty; Steer, Interrupt or Queue once there is text."},
  "25-chat-menu": {"is": "differs", "note": "Only iPhone: Star, Mark as Unread, Change Folder, Discover Workstreams. Only Android: Continue in bubble, model, context window, Compress now.", "ios": "b937863ce245", "android": "32614c863d60"},
  "26-message-menu": {"is": "differs", "note": "iPhone: Copy, Quote, Look Up. Android: Copy, Select all, Read aloud.", "ios": "e59d00678f4b", "android": "944089e3d8ec"},
