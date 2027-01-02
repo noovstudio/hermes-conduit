@@ -3181,7 +3181,7 @@ V2ChatsView/V2ChatsView.sessionsList/pull:appState.refreshAllProfilesCatalog	one
 V2ChatsView/V2ChatsView.sessionsList/pull:appState.refreshAllProfilesCatalog	all empty	same	CombinedChats.kt:437	
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one	same	SessionsScreen.kt:2603	Since 0.3.228 (8d2cbbd9) a chat opened from its notification opens its section, as revealActiveSection does
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	all	same	CombinedChats.kt:458	Since 0.3.228 (8d2cbbd9) a chat opened from its notification opens its section, as revealActiveSection does
-V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one search	differs	SessionsScreen.kt:2603	A folded section hides what the search found; iPhone opens every section
+V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one search	same	SessionsScreen.kt:2668	Since 0.3.228 (81b19ac6) a search or status filter opens every section, as sectionsCollapsible does
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	all search	same	CombinedChats.kt:458	
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	one empty	not shown		
 V2ChatsView/V2ChatsView.collapsibleSection/collapsibleHeader:section	all empty	not shown		
@@ -3259,7 +3259,7 @@ V2ChatsView/V2ChatsView.profileSectionHeader/button:\(name) profile	one empty	no
 V2ChatsView/V2ChatsView.profileSectionHeader/button:\(name) profile	all empty	not shown		
 V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	one	same	SessionsScreen.kt:2559	
 V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	all	same	CombinedChats.kt:458	
-V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	one search	differs	SessionsScreen.kt:2603	A folded section hides what the search found; iPhone opens every section
+V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	one search	same	SessionsScreen.kt:2624	Since 0.3.228 (81b19ac6) a search or status filter opens every section, as sectionsCollapsible does
 V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	all search	same	CombinedChats.kt:458	
 V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	one empty	not shown		
 V2ChatsView/V2ChatsView.pinnedHeader/collapsibleHeader:.pinned	all empty	not shown		
