@@ -1883,7 +1883,7 @@ KanbanViews/KanbanView.body/button:Cancel#3		missing		Several tasks can't be cha
 KanbanViews/KanbanView.body/button:bulkDeleteActionTitle		missing		Several tasks can't be changed at once
 KanbanViews/KanbanView.body/button:Cancel#4		missing		Several tasks can't be changed at once
 KanbanViews/KanbanView.laneLayout/pull:await		differs	TasksScreen.kt:357	A button; the board can't be pulled to refresh
-KanbanViews/KanbanView.columnJumpChip/button:, / \(summary.count) tasks		same	TasksScreen.kt:976	
+KanbanViews/KanbanView.columnJumpChip/button:, / \(summary.count) tasks		same	TasksScreen.kt:1003	Since 0.3.228 (00a2819b) another board starts at its first lane, and the row follows and marks the lane in view, as columnJumpBar does
 KanbanViews/KanbanView.laneRows/button:Show the last \(String(KanbanCalmBoardPolicy.doneWindowDays…		missing		Old finished tasks all show, and a lane can't be folded
 KanbanViews/KanbanView.boardColumn/button:Fold into Empty / ,		missing		Old finished tasks all show, and a lane can't be folded
 KanbanViews/KanbanView.boardColumn/pull:await		differs	TasksScreen.kt:357	A button; the board can't be pulled to refresh
@@ -1901,7 +1901,7 @@ KanbanViews/KanbanView.bulkPrioritySheet/button:Increase priority		missing		Seve
 KanbanViews/KanbanView.bulkPrioritySheet/button:Cancel		missing		Several tasks can't be changed at once
 KanbanViews/KanbanView.bulkPrioritySheet/button:Apply to \(bulkStagedSelection?.ids.count ?? 0)		missing		Several tasks can't be changed at once
 KanbanViews/KanbanView.bulkFailuresSheet/button:Done		missing		Several tasks can't be changed at once
-KanbanViews/KanbanView.laneChip/button:, / \(column.tasks.count) tasks		same	TasksScreen.kt:976	
+KanbanViews/KanbanView.laneChip/button:, / \(column.tasks.count) tasks		same	TasksScreen.kt:1003	Android has one chip row; see columnJumpChip
 KanbanViews/KanbanView.standardBoardHeader/menu:Choose Kanban board		same	TasksScreen.kt:814	
 KanbanViews/KanbanView.standardBoardHeader/button:Server current (\(store.currentServerBoardSlug))		same	TasksScreen.kt:814	
 KanbanViews/KanbanView.standardBoardHeader/button:boardTitle		same	TasksScreen.kt:814	
